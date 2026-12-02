@@ -1,0 +1,95 @@
+Biomarker agreement with ground truth (segmenter trained on the reference scanner only). CIs conditional on trained models.
+
+[cardiac] equal weight per source domain; unit = patient (seeds averaged); B=5000
+  LVEF:
+    raw       MAE   5.94 pts  bias  -2.14  LoA [-26.6, +22.3]  ICC(A,1) 0.483  n=43
+    identity  MAE   5.83 pts  bias  -1.97  LoA [-24.9, +21.0]  ICC(A,1) 0.517  n=43
+    combat    MAE   5.84 pts  bias  -3.00  LoA [-20.0, +14.0]  ICC(A,1) 0.669  n=43
+    cyclegan  MAE   7.12 pts  bias  -3.51  LoA [-38.3, +31.3]  ICC(A,1) 0.325  n=43
+    styletpl  MAE   8.06 pts  bias  -4.47  LoA [-38.7, +29.8]  ICC(A,1) 0.303  n=43
+    styleaff  MAE   5.46 pts  bias  -2.33  LoA [-18.3, +13.7]  ICC(A,1) 0.683  n=43
+    stylegot  MAE   5.60 pts  bias  -2.22  LoA [-20.1, +15.7]  ICC(A,1) 0.625  n=43
+    sbcfm     MAE  29.85 pts  bias -21.06  LoA [-163.0, +120.9]  ICC(A,1) 0.035  n=43
+    sbstyle   MAE   5.74 pts  bias  -1.85  LoA [-19.2, +15.5]  ICC(A,1) 0.631  n=43
+    |err|  sbstyle - raw      = -0.19  95% CI [-2.67, +1.49]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - styleaff = +0.28  95% CI [-0.39, +1.35]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - combat   = -0.10  95% CI [-1.38, +1.24]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - cyclegan = -1.38  95% CI [-6.22, +2.14]  (negative favors sbstyle; n=43 patients)
+    |err| cyclegan - raw      = +1.18  95% CI [-0.80, +3.92]  (negative favors cyclegan; n=43 patients)
+  RVEF:
+    raw       MAE  28.59 pts  bias -21.30  LoA [-235.2, +192.6]  ICC(A,1) 0.031  n=43
+    identity  MAE  27.97 pts  bias -20.88  LoA [-230.3, +188.6]  ICC(A,1) 0.032  n=43
+    combat    MAE   7.64 pts  bias  -3.73  LoA [-28.5, +21.0]  ICC(A,1) 0.463  n=43
+    cyclegan  MAE  16.57 pts  bias  -9.18  LoA [-96.1, +77.8]  ICC(A,1) 0.100  n=43
+    styletpl  MAE  22.91 pts  bias -15.89  LoA [-176.4, +144.6]  ICC(A,1) 0.045  n=43
+    styleaff  MAE  17.74 pts  bias -12.15  LoA [-128.4, +104.1]  ICC(A,1) 0.067  n=43
+    stylegot  MAE  21.91 pts  bias -15.87  LoA [-174.1, +142.3]  ICC(A,1) 0.048  n=43
+    sbcfm     MAE 1069.31 pts  bias -1272.94  LoA [-12383.2, +9837.3]  ICC(A,1) 0.000  n=43
+    sbstyle   MAE  19.55 pts  bias -13.83  LoA [-143.6, +115.9]  ICC(A,1) 0.059  n=43
+    |err|  sbstyle - raw      = -9.04  95% CI [-26.02, -0.19]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - styleaff = +1.81  95% CI [+0.10, +4.77]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - combat   = +11.91  95% CI [+0.35, +34.17]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - cyclegan = +2.98  95% CI [-2.72, +12.43]  (negative favors sbstyle; n=43 patients)
+    |err| cyclegan - raw      = -12.02  95% CI [-38.34, +2.09]  (negative favors cyclegan; n=43 patients)
+  LVvol_relerr:
+    raw       mean |rel. error|   7.86 %  n=43
+    identity  mean |rel. error|   7.95 %  n=43
+    combat    mean |rel. error|   7.60 %  n=43
+    cyclegan  mean |rel. error|   8.73 %  n=43
+    styletpl  mean |rel. error|   8.92 %  n=43
+    styleaff  mean |rel. error|   7.69 %  n=43
+    stylegot  mean |rel. error|   7.67 %  n=43
+    sbcfm     mean |rel. error|  37.68 %  n=43
+    sbstyle   mean |rel. error|   7.53 %  n=43
+    |err|  sbstyle - raw      = -0.33  95% CI [-1.55, +0.93]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - styleaff = -0.16  95% CI [-0.88, +0.72]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - combat   = -0.07  95% CI [-1.44, +1.17]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - cyclegan = -1.20  95% CI [-3.95, +1.09]  (negative favors sbstyle; n=43 patients)
+    |err| cyclegan - raw      = +0.87  95% CI [-0.93, +3.15]  (negative favors cyclegan; n=43 patients)
+  MYOvol_relerr:
+    raw       mean |rel. error|  10.06 %  n=43
+    identity  mean |rel. error|  10.17 %  n=43
+    combat    mean |rel. error|  12.37 %  n=43
+    cyclegan  mean |rel. error|  11.10 %  n=43
+    styletpl  mean |rel. error|  13.50 %  n=43
+    styleaff  mean |rel. error|  12.24 %  n=43
+    stylegot  mean |rel. error|  12.61 %  n=43
+    sbcfm     mean |rel. error|  44.73 %  n=43
+    sbstyle   mean |rel. error|  12.36 %  n=43
+    |err|  sbstyle - raw      = +2.30  95% CI [+0.42, +3.83]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - styleaff = +0.12  95% CI [-0.65, +1.23]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - combat   = -0.01  95% CI [-1.08, +1.13]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - cyclegan = +1.26  95% CI [-2.00, +3.96]  (negative favors sbstyle; n=43 patients)
+    |err| cyclegan - raw      = +1.04  95% CI [-0.83, +3.05]  (negative favors cyclegan; n=43 patients)
+  RVvol_relerr:
+    raw       mean |rel. error|  19.48 %  n=43
+    identity  mean |rel. error|  19.50 %  n=43
+    combat    mean |rel. error|  17.02 %  n=43
+    cyclegan  mean |rel. error|  19.32 %  n=43
+    styletpl  mean |rel. error|  18.18 %  n=43
+    styleaff  mean |rel. error|  17.48 %  n=43
+    stylegot  mean |rel. error|  17.65 %  n=43
+    sbcfm     mean |rel. error|  53.17 %  n=43
+    sbstyle   mean |rel. error|  18.18 %  n=43
+    |err|  sbstyle - raw      = -1.30  95% CI [-2.76, +0.09]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - styleaff = +0.71  95% CI [-0.23, +1.87]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - combat   = +1.17  95% CI [-1.02, +3.34]  (negative favors sbstyle; n=43 patients)
+    |err|  sbstyle - cyclegan = -1.13  95% CI [-5.57, +2.49]  (negative favors sbstyle; n=43 patients)
+    |err| cyclegan - raw      = -0.17  95% CI [-3.49, +4.07]  (negative favors cyclegan; n=43 patients)
+
+[prostate] equal weight per source domain; unit = patient (seeds averaged); B=5000
+  vol_relerr:
+    raw       mean |rel. error|  44.20 %  n=27
+    identity  mean |rel. error|  43.27 %  n=27
+    combat    mean |rel. error|  42.63 %  n=27
+    cyclegan  mean |rel. error|  39.25 %  n=27
+    styletpl  mean |rel. error|  44.30 %  n=27
+    styleaff  mean |rel. error|  45.34 %  n=27
+    stylegot  mean |rel. error|  44.61 %  n=27
+    sbcfm     mean |rel. error|  59.48 %  n=27
+    sbstyle   mean |rel. error|  43.30 %  n=27
+    |err|  sbstyle - raw      = -0.90  95% CI [-4.31, +2.42]  (negative favors sbstyle; n=27 patients)
+    |err|  sbstyle - styleaff = -2.04  95% CI [-4.75, +0.46]  (negative favors sbstyle; n=27 patients)
+    |err|  sbstyle - combat   = +0.67  95% CI [-10.86, +12.08]  (negative favors sbstyle; n=27 patients)
+    |err|  sbstyle - cyclegan = +4.05  95% CI [-7.96, +15.82]  (negative favors sbstyle; n=27 patients)
+    |err| cyclegan - raw      = -4.95  95% CI [-16.32, +6.28]  (negative favors cyclegan; n=27 patients)

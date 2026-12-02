@@ -1,0 +1,17 @@
+# Tested with Python 3.10, CUDA 11.8, 2x NVIDIA RTX 3090
+torch==2.7.1
+torchvision
+diffusers            # FLUX.1-schnell AutoencoderKL
+huggingface_hub
+POT                  # exact minibatch optimal transport (ot.emd)
+monai[nibabel]
+nibabel
+SimpleITK
+numpy
+scipy
+pandas
+scikit-image
+scikit-learn
+matplotlib
+gdown
+requests

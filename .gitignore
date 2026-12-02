@@ -1,0 +1,13 @@
+data/
+results/flux/
+results/sd/
+results/logs/
+results/figures/
+*.pt
+*.pth
+*.ckpt
+*.nii
+*.nii.gz
+*.tgz
+__pycache__/
+.ipynb_checkpoints/

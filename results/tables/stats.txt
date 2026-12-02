@@ -1,0 +1,87 @@
+Paired differences A - B; CIs conditional on trained models (harmonizers and segmenter).
+
+[brain] unit = subject (n=10), seeds averaged; B=5000
+  tissue_err           (lower  better)      sbcfm - combat    = -0.0272  95% CI [-0.0352, -0.0192]  A better in 10/10 subjects
+  contrast_gap_closure (higher better)      sbcfm - combat    = +0.2282  95% CI [+0.1619, +0.2914]  A better in 10/10 subjects
+  tissue_err           (lower  better)      sbcfm - input3T   = -0.0532  95% CI [-0.0629, -0.0407]  A better in 10/10 subjects
+  tissue_err           (lower  better)      sbcfm - sdedit    = -0.0673  95% CI [-0.0847, -0.0470]  A better in 9/10 subjects
+  contrast_gap_closure (higher better)      sbcfm - sdedit    = +0.5770  95% CI [+0.4012, +0.7329]  A better in 9/10 subjects
+  tissue_err           (lower  better)      sbcfm - sbstyle   = -0.0528  95% CI [-0.0633, -0.0395]  A better in 10/10 subjects
+  contrast_gap_closure (higher better)      sbcfm - sbstyle   = +0.4482  95% CI [+0.3378, +0.5304]  A better in 10/10 subjects
+  tissue_err           (lower  better)      sbcfm - cyclegan  = +0.0294  95% CI [+0.0230, +0.0355]  A better in 0/10 subjects
+  contrast_gap_closure (higher better)      sbcfm - cyclegan  = -0.2480  95% CI [-0.3002, -0.1928]  A better in 0/10 subjects
+  tissue_err           (lower  better)   cyclegan - input3T   = -0.0826  95% CI [-0.0963, -0.0658]  A better in 10/10 subjects
+
+[cardiac] target domains (equal weight): GE (n=17 patients), PHILIPS (n=26 patients);  B=5000, bootstrap seed 0
+  dice  (higher better)    sbstyle - raw       = +0.0003  95% CI [-0.0064, +0.0100]  seeds 3/1
+  hd95  (lower  better)    sbstyle - raw       = -0.2192  95% CI [-0.6154, +0.1573]  seeds 3/1
+  dice  (higher better)    sbstyle - styletpl  = +0.0070  95% CI [+0.0002, +0.0166]  seeds 3/1
+  hd95  (lower  better)    sbstyle - styletpl  = -0.3080  95% CI [-0.8052, +0.1518]  seeds 3/1
+  dice  (higher better)    sbstyle - styleaff  = -0.0012  95% CI [-0.0034, +0.0005]  seeds 3/1
+  hd95  (lower  better)    sbstyle - styleaff  = +0.2845  95% CI [+0.0931, +0.5086]  seeds 3/1
+  dice  (higher better)    sbstyle - stylegot  = -0.0002  95% CI [-0.0021, +0.0016]  seeds 3/1
+  hd95  (lower  better)    sbstyle - stylegot  = +0.1190  95% CI [-0.1294, +0.3465]  seeds 3/1
+  dice  (higher better)    sbstyle - combat    = +0.0104  95% CI [+0.0038, +0.0175]  seeds 3/1
+  hd95  (lower  better)    sbstyle - combat    = -0.4156  95% CI [-0.8973, +0.0082]  seeds 3/1
+  dice  (higher better)    sbstyle - cyclegan  = +0.0155  95% CI [+0.0012, +0.0376]  seeds 3/1
+  hd95  (lower  better)    sbstyle - cyclegan  = -0.5462  95% CI [-1.2971, -0.0213]  seeds 3/1
+  dice  (higher better)   cyclegan - raw       = -0.0152  95% CI [-0.0284, -0.0056]  seeds 1/1
+  hd95  (lower  better)   cyclegan - raw       = +0.3271  95% CI [-0.2326, +0.9479]  seeds 1/1
+  dice  (higher better)   styletpl - raw       = -0.0067  95% CI [-0.0106, -0.0031]  seeds 1/1
+  hd95  (lower  better)   styletpl - raw       = +0.0888  95% CI [-0.2707, +0.5397]  seeds 1/1
+  failure report (mean over domains, seeds averaged; counts summed over domains):
+                         dice     hd95  miss_rate  fp_rate  n_classvol_fail  n_unlabeled
+    method                                                                              
+    combat             0.8588   5.1912     0.0166   0.3540           0.0000          0.0
+    cyclegan           0.8537   5.3218     0.0251   0.2788           0.0000          0.0
+    gaussot            0.8685   4.7440     0.0162   0.3245           0.0000          0.0
+    hist               0.8421   5.4737     0.0143   0.4758           0.0000          0.0
+    identity           0.8687   4.9737     0.0204   0.2863           0.0000          0.0
+    meanstd            0.8689   4.7238     0.0148   0.3317           0.0000          0.0
+    mse                0.0000      NaN     1.0000   0.0000         258.0000          0.0
+    raw                0.8689   4.9947     0.0202   0.2920           0.0000          0.0
+    sbcfm              0.4826  23.3060     0.2668   0.2385           4.3333          0.0
+    sbcfm_anat         0.5186  18.6451     0.2170   0.2319           3.0000          0.0
+    sbcfm_anat_sig0.1  0.5142  17.7084     0.2042   0.2708           2.0000          0.0
+    sbcfm_sig0         0.4689  23.7205     0.2890   0.1788           8.0000          0.0
+    sbcfm_sig0.1       0.4547  25.9970     0.2990   0.2951           2.0000          0.0
+    sbstyle            0.8692   4.7755     0.0172   0.3154           0.0000          0.0
+    sdedit             0.6082  14.5179     0.1921   0.1929           0.0000          0.0
+    styleaff           0.8704   4.4911     0.0165   0.3285           0.0000          0.0
+    stylegot           0.8694   4.6565     0.0148   0.3158           0.0000          0.0
+    styletpl           0.8622   5.0835     0.0171   0.3147           0.0000          0.0
+
+[prostate] target domains (equal weight): BIDMC (n=4 patients), BMC (n=9 patients), HK (n=4 patients), I2CVB (n=6 patients), UCL (n=4 patients);  B=5000, bootstrap seed 0
+  dice  (higher better)    sbstyle - raw       = -0.0048  95% CI [-0.0362, +0.0258]  seeds 3/1
+  hd95  (lower  better)    sbstyle - raw       = +5.1977  95% CI [-0.9005, +11.4929]  seeds 3/1
+  dice  (higher better)    sbstyle - styletpl  = +0.0087  95% CI [-0.0386, +0.0554]  seeds 3/1
+  hd95  (lower  better)    sbstyle - styletpl  = -1.0582  95% CI [-8.8113, +6.5367]  seeds 3/1
+  dice  (higher better)    sbstyle - styleaff  = +0.0051  95% CI [-0.0069, +0.0177]  seeds 3/1
+  hd95  (lower  better)    sbstyle - styleaff  = -0.7847  95% CI [-4.3138, +2.5657]  seeds 3/1
+  dice  (higher better)    sbstyle - stylegot  = -0.0020  95% CI [-0.0093, +0.0044]  seeds 3/1
+  hd95  (lower  better)    sbstyle - stylegot  = +0.1886  95% CI [-1.3241, +1.5897]  seeds 3/1
+  dice  (higher better)    sbstyle - combat    = +0.0015  95% CI [-0.0945, +0.1006]  seeds 3/1
+  hd95  (lower  better)    sbstyle - combat    = -15.4985  95% CI [-30.1400, -0.9823]  seeds 3/1
+  dice  (higher better)    sbstyle - cyclegan  = -0.0876  95% CI [-0.1515, -0.0270]  seeds 3/1
+  hd95  (lower  better)    sbstyle - cyclegan  = +10.8999  95% CI [+3.1789, +18.6615]  seeds 3/1
+  dice  (higher better)   cyclegan - raw       = +0.0828  95% CI [+0.0192, +0.1536]  seeds 1/1
+  hd95  (lower  better)   cyclegan - raw       = -5.7021  95% CI [-13.0015, +1.3624]  seeds 1/1
+  dice  (higher better)   styletpl - raw       = -0.0135  95% CI [-0.0719, +0.0419]  seeds 1/1
+  hd95  (lower  better)   styletpl - raw       = +6.2559  95% CI [+0.0012, +12.9097]  seeds 1/1
+  failure report (mean over domains, seeds averaged; counts summed over domains):
+                dice     hd95  miss_rate  fp_rate  n_classvol_fail  n_unlabeled
+    method                                                                     
+    combat    0.4735  64.4388     0.1325   0.5661              0.0          0.0
+    cyclegan  0.5626  38.0404     0.1117   0.5689              0.0          0.0
+    gaussot   0.4702  47.1964     0.1945   0.4595              0.0          0.0
+    hist      0.4274  53.3991     0.1965   0.5435              0.0          0.0
+    identity  0.4872  43.3338     0.1696   0.4861              0.0          0.0
+    meanstd   0.4686  50.2539     0.1801   0.4745              0.0          0.0
+    mse       0.1220  51.2376     0.2420   0.7385              9.0          0.0
+    raw       0.4799  43.7426     0.1681   0.4739              0.0          0.0
+    sbcfm     0.2796  69.0497     0.3347   0.4173              0.0          0.0
+    sbstyle   0.4750  48.9403     0.1896   0.4899              0.0          0.0
+    sdedit    0.3931  47.2303     0.1749   0.5306              0.0          0.0
+    styleaff  0.4699  49.7250     0.1871   0.4874              0.0          0.0
+    stylegot  0.4770  48.7517     0.1877   0.4896              0.0          0.0
+    styletpl  0.4663  49.9985     0.1896   0.4905              0.0          0.0

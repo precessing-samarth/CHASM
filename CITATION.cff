@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "CHASM: Cross-Scanner Image Harmonization via Approximate Schrödinger Matching"
+authors:
+  - family-names: Singh
+    given-names: Samarth
+    orcid: "https://orcid.org/0000-0001-8839-9762"
+  - family-names: McGee
+    given-names: Jonathan
+  - family-names: Acton
+    given-names: Scott T.
+type: software
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "CHASM: Cross-Scanner Image Harmonization via Approximate Schrödinger Matching"
+  authors:
+    - family-names: Singh
+      given-names: Samarth
+    - family-names: McGee
+      given-names: Jonathan
+    - family-names: Acton
+      given-names: Scott T.
+  conference:
+    name: "60th Asilomar Conference on Signals, Systems, and Computers"
+  year: 2026
