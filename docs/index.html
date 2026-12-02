@@ -48,6 +48,11 @@
   .copy{font-family:system-ui,sans-serif;float:right;font-size:.8rem;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;margin-bottom:8px}
   .eq{display:block;margin:12px auto 16px;max-width:100%;height:auto}
   .note{font-family:system-ui,sans-serif;font-size:.84rem;color:var(--muted)}
+  .feature{border:2px solid var(--accent);box-shadow:0 4px 18px rgba(47,93,158,.12)}
+  .feature figcaption{font-size:.9rem;color:var(--ink)}
+  .feature figcaption b{color:var(--accent)}
+  .strengths{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px;padding:0;list-style:none;font-family:system-ui,sans-serif;font-size:.82rem}
+  .strengths li{background:#eaf1fb;color:var(--accent);border-radius:999px;padding:3px 11px;font-weight:600}
   footer{padding:26px 0 40px;text-align:center;font-family:system-ui,sans-serif;font-size:.82rem;color:var(--muted)}
   @media (max-width:560px){h1{font-size:1.55rem}.bar{grid-template-columns:110px 1fr 48px}}
 </style>
@@ -75,10 +80,20 @@
   <p class="tldr">Harmonize MRI across scanners <strong>without training any image model</strong>: CHASM moves images between scanner distributions inside the latent space of one frozen, off-the-shelf autoencoder, using Schrödinger-bridge-inspired flow matching. Its style variant, <strong>CHASM-S</strong>, changes only 32 latent statistics per slice, so it is tiny, fast, and leaves the spatial content of the latent code unchanged.</p>
 </section>
 
+<section id="fig2">
+  <h2>Qualitative results</h2>
+  <figure class="feature">
+    <a href="fig2.jpg"><img src="fig2.jpg" alt="Fig. 2 of the paper: harmonization of held-out brain (3 T to 7 T), prostate (BMC to RUNMC) and cardiac (GE to Siemens) slices by latent ComBat, CycleGAN, latent flow editing, CHASM and CHASM-S, next to the reference."></a>
+    <figcaption><b>Fig. 2.</b> Held-out test cases, selected by a fixed rule and not by visual quality. <b>Brain, paired 3&nbsp;T&rarr;7&nbsp;T:</b> CHASM moves the 3&nbsp;T contrast toward the subject's own 7&nbsp;T scan and sharpens gray&ndash;white contrast beyond latent ComBat, without training any image model. <b>Prostate and cardiac, unpaired:</b> CHASM-S transports only 32 latent style statistics, so every structure of the input stays in place &mdash; no anatomy is invented or removed &mdash; whereas latent flow editing degrades the image and the unpaired full-latent bridge (CHASM column) imports anatomy from other patients. For prostate and cardiac, the reference is a different patient and shows only the target appearance.
+      <ul class="strengths"><li>Anatomy-preserving by design (CHASM-S)</li><li>One frozen autoencoder, three organs</li><li>&lt;0.2 ms per slice</li><li>Cardiac Dice kept at 86.9</li></ul>
+    </figcaption>
+  </figure>
+</section>
+
 <section>
   <h2>Highlights</h2>
   <div class="grid">
-    <div class="stat"><div class="n">45.2<small>% vs 22.3%</small></div><div class="l">mean brain 3T&rarr;7T tissue-contrast gap closure, CHASM (paired) vs. latent ComBat; lower error in <strong>10 of 10</strong> subjects</div></div>
+    <div class="stat"><div class="n">45.2<small>% vs 22.3%</small></div><div class="l">mean brain 3&nbsp;T&rarr;7&nbsp;T tissue-contrast gap closure, CHASM (paired) vs. latent ComBat; lower error in <strong>10 of 10</strong> subjects</div></div>
     <div class="stat"><div class="n">86.9<small>% Dice</small></div><div class="l">cardiac segmentation with CHASM-S: same as the input, higher than ComBat (+1.0) and CycleGAN (+1.6), both 95% CIs above zero</div></div>
     <div class="stat"><div class="n">&lt;0.2<small> ms</small></div><div class="l">latent transport per slice with CHASM-S (0.6 M parameters)</div></div>
     <div class="stat"><div class="n">4.6<small> min</small></div><div class="l">training time for five prostate sites, vs. 127 min for CycleGAN</div></div>
@@ -104,7 +119,7 @@
 <section>
   <h2>Results</h2>
 
-  <div class="sub">Brain 3T &rarr; 7T (paired, 10 subjects): tissue-contrast gap closure</div>
+  <div class="sub">Brain 3&nbsp;T &rarr; 7&nbsp;T (paired, 10 subjects): tissue-contrast gap closure</div>
   <div class="bars">
     <div class="bar"><span>Latent flow editing</span><div class="t"><div class="f" style="width:0%"></div></div><span class="v">&minus;12.6%</span></div>
     <div class="bar"><span>Latent ComBat</span><div class="t"><div class="f" style="width:22.3%"></div></div><span class="v">22.3%</span></div>
@@ -138,7 +153,7 @@
 
 <section>
   <h2>Data and code</h2>
-  <p>Experiments use the paired 3T/7T brain dataset of Chen et al. (2023), a six-site prostate T2-weighted dataset and the M&amp;Ms-2 cardiac challenge data. No images are redistributed; see the <a href="https://github.com/precessing-samarth/CHASM#data">README</a> for access. <code>scripts/run_all.sh</code> reproduces every number in the paper.</p>
+  <p>Experiments use the paired 3&nbsp;T/7&nbsp;T brain dataset of Chen et al. (2023), a six-site prostate T2-weighted dataset and the M&amp;Ms-2 cardiac challenge data. No datasets are redistributed (Fig. 2 above reproduces the published paper figure); see the <a href="https://github.com/precessing-samarth/CHASM#data">README</a> for access. <code>scripts/run_all.sh</code> reproduces every number in the paper.</p>
 </section>
 
 <section id="bibtex">
